@@ -848,4 +848,10 @@ function animate() {
   }
 }
 
-window.addEventListener('DOMContentLoaded', init);
+/* start immediately if the page is already parsed — a script that loads late
+   (async host, embedded preview) would otherwise never see DOMContentLoaded */
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

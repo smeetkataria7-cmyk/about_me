@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Smeet Kataria – Drive Through</title>
+<meta name="description" content="A drivable 3D portfolio. Steer a car down the track — each checkpoint opens a part of Smeet Kataria's work: about, skills, seven live builds, contact.">
+<meta name="theme-color" content="#070714">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roadmap.css">
+<style>
+/* touch pad — only on coarse pointers, since the car is otherwise keyboard-driven */
+.touch-pad{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
+  justify-content:space-between;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px));
+  pointer-events:none;}
+.touch-pad.on{display:flex;}
+.touch-group{display:flex;gap:10px;pointer-events:auto;}
+.touch-btn{width:64px;height:64px;border-radius:50%;border:1px solid var(--border-glow);
+  background:var(--glass);color:var(--neon-blue);font-size:1.3rem;backdrop-filter:blur(12px);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  display:flex;align-items:center;justify-content:center;}
+.touch-btn.down{background:rgba(0,212,255,.22);box-shadow:0 0 24px rgba(0,212,255,.35);}
+.start-note{margin-top:14px;font-size:.72rem;color:var(--text-muted);max-width:42ch;line-height:1.5;}
+.project-card .project-link{display:inline-block;margin-top:2px;}
+.back-link{position:fixed;left:18px;bottom:16px;z-index:55;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;
+  padding:8px 12px;border-radius:100px;background:var(--glass);border:1px solid var(--border);
+  backdrop-filter:blur(10px);transition:color .25s,border-color .25s;}
+.back-link:hover{color:var(--text);border-color:var(--border-glow);}
+@media(pointer:coarse){.back-link{display:none;}}
+</style>
+</head>
+<body>
+
+<div id="canvas-container" aria-hidden="true"></div>
+
+<!-- START SCREEN -->
+<div class="overlay-screen active" id="start-screen">
+  <div class="start-content">
+    <div class="start-badge">Portfolio · Drive-through</div>
+    <h1 class="start-title">Smeet<br><span>Kataria</span></h1>
+    <p class="start-tagline">AI-Enabled Software Engineer. Drive the track — each checkpoint opens a stage of the work.</p>
+    <button class="btn-glow" id="btn-start" type="button">Start the engine</button>
+    <div class="start-controls">
+      <div class="key-group"><kbd>W</kbd></div>
+      <div class="key-group"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+      <span>or the arrow keys · hold a turn at speed to drift</span>
+    </div>
+    <p class="start-note">Prefer not to drive? Start the engine, then click the stage dots at the top to jump straight to any section.</p>
+  </div>
+</div>
+
+<!-- HUD -->
+<div class="hud hidden" id="hud">
+  <div class="hud-left">
+    <div class="speedometer">
+      <div class="speed-value" id="speed-value">0</div>
+      <div class="speed-unit">KM/H</div>
+      <div class="speed-bar"><div class="speed-fill" id="speed-fill"></div></div>
+    </div>
+    <div class="drift-indicator hidden" id="drift-indicator">DRIFT</div>
+  </div>
+
+  <div class="stage-indicator">
+    <div class="stage-dots">
+      <div class="stage-dot active" data-stage="0"><span>About</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-dot" data-stage="1"><span>Skills</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-dot" data-stage="2"><span>Projects</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-dot" data-stage="3"><span>Contact</span></div>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+  </div>
+</div>
+
+<!-- CHECKPOINT TOAST -->
+<div class="checkpoint-toast hidden" id="checkpoint-toast" role="status" aria-live="polite">
+  <span class="toast-icon" aria-hidden="true">&#9873;</span>
+  <div>
+    <div class="toast-label">CHECKPOINT</div>
+    <div class="toast-name" id="toast-name"></div>
+  </div>
+</div>
+
+<!-- ═════ PANEL: ABOUT ═════ -->
+<div class="panel hidden" id="panel-about" role="dialog" aria-label="About">
+  <div class="panel-glass">
+    <button class="panel-close" type="button" onclick="closePanel()" aria-label="Close">&#10005;</button>
+    <div class="panel-badge">Stage 01 · About</div>
+    <h2 class="panel-title">Smeet Kataria</h2>
+    <div class="panel-subtitle">AI-Enabled Software Engineer · Vaelo Creative</div>
+    <p class="panel-text">Third-year B.Tech student in AI &amp; Data Science at K J Somaiya, Mumbai — and an engineer shipping production work for real clients across healthcare, retail, industrial and education.</p>
+    <div class="panel-stats">
+      <div class="panel-stat"><div class="stat-num">600+</div><div class="stat-lbl">Hours logged</div></div>
+      <div class="panel-stat"><div class="stat-num">7</div><div class="stat-lbl">Shipped live</div></div>
+      <div class="panel-stat"><div class="stat-num">3</div><div class="stat-lbl">Companies</div></div>
+      <div class="panel-stat"><div class="stat-num">88.1</div><div class="stat-lbl">%ile JEE Mains</div></div>
+    </div>
+    <div class="panel-section">
+      <h3>Where I've worked</h3>
+      <div class="edu-card">
+        <strong>Vaelo Creative</strong>
+        <p>AI-Enabled Software Engineer · 2026 – present</p>
+        <div class="edu-badges"><span class="badge">Deon Tapes</span><span class="badge">SimpliCare</span><span class="badge">Pharmatiya</span></div>
+      </div>
+      <div class="edu-card" style="margin-top:10px">
+        <strong>DVOC</strong>
+        <p>Software Development Intern · Jun–Jul 2025 · 280 hrs</p>
+      </div>
+      <div class="edu-card" style="margin-top:10px">
+        <strong>Somaiya Sports Academy</strong>
+        <p>Data &amp; Operations Intern · 2024 · 310 hrs · weekly reporting time cut by 50%</p>
+      </div>
+    </div>
+    <div class="panel-section">
+      <h3>Education</h3>
+      <div class="edu-card">
+        <strong>B.Tech, AI &amp; Data Science</strong>
+        <p>K J Somaiya · 2024 – 2028 · JEE Mains 88.1 percentile, top 12% of 1.2M+ candidates</p>
+      </div>
+    </div>
+    <button class="btn-continue" type="button" onclick="closePanel()">Keep driving &rarr;</button>
+  </div>
+</div>
+
+<!-- ═════ PANEL: SKILLS ═════ -->
+<div class="panel hidden" id="panel-skills" role="dialog" aria-label="Skills">
+  <div class="panel-glass">
+    <button class="panel-close" type="button" onclick="closePanel()" aria-label="Close">&#10005;</button>
+    <div class="panel-badge">Stage 02 · Skills</div>
+    <h2 class="panel-title">What I reach for</h2>
+    <div class="panel-subtitle">The blocks you just drove past</div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">&#9672;</div><h4>Frontend</h4>
+        <div class="skill-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Shopify Liquid</span><span>GSAP</span><span>WebGL</span></div></div>
+      <div class="skill-card"><div class="skill-icon">&#9638;</div><h4>Backend &amp; Data</h4>
+        <div class="skill-tags"><span>Node.js</span><span>Supabase</span><span>Python</span><span>WhatsApp Cloud API</span></div></div>
+      <div class="skill-card"><div class="skill-icon">&#9881;</div><h4>Practice</h4>
+        <div class="skill-tags"><span>Git &amp; GitHub</span><span>Vercel</span><span>Expo</span><span>Excel (advanced)</span><span>Client delivery</span></div></div>
+      <div class="skill-card"><div class="skill-icon">&#10022;</div><h4>Learning</h4>
+        <div class="skill-tags learning"><span>SQL</span><span>Data workflows</span><span>Testing</span></div></div>
+    </div>
+    <button class="btn-continue" type="button" onclick="closePanel()">Keep driving &rarr;</button>
+  </div>
+</div>
+
+<!-- ═════ PANEL: PROJECTS ═════ -->
+<div class="panel hidden" id="panel-projects" role="dialog" aria-label="Projects">
+  <div class="panel-glass wide">
+    <button class="panel-close" type="button" onclick="closePanel()" aria-label="Close">&#10005;</button>
+    <div class="panel-badge">Stage 03 · Projects</div>
+    <h2 class="panel-title">Seven builds, live</h2>
+    <div class="panel-subtitle">Real clients. Real traffic.</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header"><h3>Vaelo Creative</h3><span class="project-date">LIVE</span></div>
+        <div class="project-sub">The studio's own site</div>
+        <ul class="project-features">
+          <li>Scroll-driven motion and a pinned work rail</li>
+          <li>Python generator builds every case-study page</li>
+        </ul>
+        <div class="project-tags"><span>GSAP</span><span>Python</span></div>
+        <a class="project-link" href="https://www.vaelocreative.com/" target="_blank" rel="noopener">Visit site &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>Deon Tapes</h3><span class="project-date">LIVE</span></div>
+        <div class="project-sub">Industrial manufacturer rebuild</div>
+        <div class="project-impact"><div><strong>26</strong><span>pages</span></div></div>
+        <ul class="project-features">
+          <li>Brand system carried end to end</li>
+          <li>Apps Script tooling behind the forms</li>
+        </ul>
+        <div class="project-tags"><span>HTML/JS</span><span>Node.js</span></div>
+        <a class="project-link" href="https://deontapes.com/" target="_blank" rel="noopener">Visit site &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>SimpliCare</h3><span class="project-date">LIVE</span></div>
+        <div class="project-sub">Health-tech, US &amp; India</div>
+        <div class="project-impact"><div><strong>2</strong><span>markets</span></div></div>
+        <ul class="project-features">
+          <li>Medical devices and supplements store</li>
+          <li>FDA-compliance copy, dual checkout</li>
+        </ul>
+        <div class="project-tags"><span>Shopify</span><span>Liquid</span></div>
+        <a class="project-link" href="https://www.simplicare.us/en-in/pages/home-in" target="_blank" rel="noopener">Visit store &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>Pharmatiya Health</h3><span class="project-date">IN BUILD</span></div>
+        <div class="project-sub">Health-economics consultancy</div>
+        <div class="project-impact"><div><strong>47</strong><span>publications</span></div></div>
+        <ul class="project-features">
+          <li>Searchable, verifiable published record</li>
+          <li>Study finder compiled at build time</li>
+        </ul>
+        <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span></div>
+        <a class="project-link" href="https://github.com/PalakAgrawal-git/Pharmatiya" target="_blank" rel="noopener">View build &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>Tribal Zone</h3><span class="project-date">LIVE</span></div>
+        <div class="project-sub">Fashion jewellery storefront</div>
+        <div class="project-impact"><div><strong>40</strong><span>theme versions</span></div></div>
+        <ul class="project-features">
+          <li>Six collections with client-side filtering</li>
+          <li>Hover-zoom gallery, cart drawer</li>
+        </ul>
+        <div class="project-tags"><span>Shopify Liquid</span><span>JavaScript</span></div>
+        <a class="project-link" href="https://www.tribalzone.in/" target="_blank" rel="noopener">Visit store &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>DVOC Institute</h3><span class="project-date">LIVE</span></div>
+        <div class="project-sub">Vocational IT institute</div>
+        <div class="project-impact"><div><strong>30,000</strong><span>students trained</span></div></div>
+        <ul class="project-features">
+          <li>Course catalogue, quiz flow, support chatbot</li>
+          <li>NSDC / MKCL partner integrations</li>
+        </ul>
+        <div class="project-tags"><span>HTML/JS</span><span>Python</span></div>
+        <a class="project-link" href="https://dvoc.in/" target="_blank" rel="noopener">Visit site &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header"><h3>Memory Lane</h3><span class="project-date">PERSONAL</span></div>
+        <div class="project-sub">Mood journalling app</div>
+        <ul class="project-features">
+          <li>One orb a day, coloured by how the day felt</li>
+          <li>Circles, streaks and a journey view</li>
+        </ul>
+        <div class="project-tags"><span>React Native</span><span>Expo</span><span>Supabase</span></div>
+        <a class="project-link" href="https://github.com/smeetkataria7-cmyk/memory-lane" target="_blank" rel="noopener">View repo &rarr;</a>
+      </div>
+
+    </div>
+    <button class="btn-continue" type="button" onclick="closePanel()">Keep driving &rarr;</button>
+  </div>
+</div>
+
+<!-- ═════ PANEL: CONTACT ═════ -->
+<div class="panel hidden" id="panel-contact" role="dialog" aria-label="Contact">
+  <div class="panel-glass">
+    <button class="panel-close" type="button" onclick="closePanel()" aria-label="Close">&#10005;</button>
+    <div class="panel-badge">Stage 04 · Finish line</div>
+    <h2 class="panel-title">Let's build something</h2>
+    <div class="panel-subtitle">Open to internships — remote or Mumbai</div>
+    <p class="panel-text">The fastest way to reach me is email or WhatsApp — I reply the same day.</p>
+    <div class="contact-links">
+      <a class="contact-btn email" href="mailto:smeet.kataria@somaiya.edu">smeet.kataria@somaiya.edu</a>
+      <a class="contact-btn linkedin" href="https://www.linkedin.com/in/smeet-kataria-89210b405" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="contact-btn github" href="https://github.com/smeetkataria7-cmyk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="contact-links">
+      <a class="contact-btn email" href="tel:+919321864870">+91 93218 64870</a>
+    </div>
+    <a class="btn-resume" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    <div class="contact-location">Thane, Mumbai, India</div>
+    <button class="btn-continue" type="button" onclick="closePanel()">Back to the track</button>
+    <div style="margin-top:14px"><a class="project-link" href="index.html">See the full portfolio &rarr;</a></div>
+  </div>
+</div>
+
+<a class="back-link" href="index.html">&larr; Full portfolio</a>
+
+<div class="touch-pad" id="touchPad" aria-hidden="true">
+  <div class="touch-group">
+    <button class="touch-btn" data-key="a" type="button">&#9664;</button>
+    <button class="touch-btn" data-key="d" type="button">&#9654;</button>
+  </div>
+  <div class="touch-group">
+    <button class="touch-btn" data-key="s" type="button">&#9660;</button>
+    <button class="touch-btn" data-key="w" type="button">&#9650;</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="roadmap-engine.js"></script>
+<script>
+/* On-screen controls feed the same `keys` object the keyboard does, so the
+   engine needs no touch code of its own. Shown only for coarse pointers. */
+(function(){
+  var pad=document.getElementById('touchPad');
+  if(!pad||!matchMedia('(pointer:coarse)').matches)return;
+  pad.classList.add('on');
+  pad.querySelectorAll('[data-key]').forEach(function(btn){
+    var k=btn.dataset.key;
+    function down(e){e.preventDefault();keys[k]=true;btn.classList.add('down');}
+    function up(e){e.preventDefault();keys[k]=false;btn.classList.remove('down');}
+    btn.addEventListener('pointerdown',down);
+    btn.addEventListener('pointerup',up);
+    btn.addEventListener('pointercancel',up);
+    btn.addEventListener('pointerleave',up);
+  });
+})();
+</script>
+</body>
+</html>
