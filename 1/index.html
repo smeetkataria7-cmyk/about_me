@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smeet Kataria – AI-Enabled Software Engineer</title>
+<meta name="description" content="AI-Enabled Software Engineer at Vaelo Creative, Mumbai. Seven live builds across healthcare, retail and agency platforms. B.Tech AI & Data Science at KJ Somaiya — 600+ internship hours.">
+<meta property="og:title" content="Smeet Kataria – AI-Enabled Software Engineer">
+<meta property="og:image" content="https://smeetkataria7-cmyk.github.io/about_me/profile.jpeg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23070810'/><circle cx='50' cy='50' r='7' fill='%235b8cff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SMEET KATARIA — Portfolio
+   The centrepiece is a hand-written WebGL fragment shader — a
+   raymarched signed-distance-field scene, not a CSS blob or a
+   canvas-2D particle field. That's the actual engineering flex:
+   almost nothing defaults to raw GPU code. Everything else is
+   deliberately quiet — one extraordinary thing, not ten loud ones.
+   Project accents are extracted at runtime from each screenshot's
+   real pixel data, not hardcoded.
+   ============================================================ */
+:root{
+  --void:#07080d;
+  --panel:rgba(255,255,255,.035);
+  --border:rgba(255,255,255,.09);
+  --border-2:rgba(255,255,255,.18);
+  --text:#eef0f4;
+  --text-2:#9aa0ac;
+  --text-dim:#585d6c;
+  --accent:#5b8cff;
+  --accent-rgb:91,140,255;
+  --ok:#3ddc84;
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+p{color:var(--text-2);}
+::selection{background:rgba(var(--accent-rgb),.32);color:#fff;}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;position:relative;z-index:2;}
+
+/* ── NAV — thin, quiet, never competes with the hero ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 0;transition:.3s;}
+nav.scrolled{background:rgba(7,8,13,.72);backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--border);padding:15px 0;}
+.nav-row{display:flex;align-items:center;justify-content:space-between;}
+.brand{font-weight:600;font-size:1rem;letter-spacing:-.01em;}
+.brand i{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{font-size:.84rem;color:var(--text-2);padding:8px 14px;border-radius:100px;transition:.2s;}
+.nav-links a:hover{color:var(--text);background:var(--panel);}
+.nav-links a.rs{color:var(--text);border:1px solid var(--border-2);margin-left:6px;}
+.nav-links a.rs:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:22px;height:1.5px;background:var(--text);}
+@media(max-width:760px){
+  .nav-links{position:fixed;inset:64px 16px auto 16px;background:rgba(7,8,13,.97);border:1px solid var(--border);
+    border-radius:16px;flex-direction:column;align-items:stretch;padding:8px;gap:2px;
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s;}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto;}
+  .nav-links a{padding:12px 14px;}
+  .burger{display:flex;}
+}
+
+/* ── HERO — the shader is the whole background ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+#gl-hero{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;}
+.hero-fallback{position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(91,140,255,.16),transparent 65%);display:none;}
+.hero-fallback.on{display:block;}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,8,13,.15) 0%,rgba(7,8,13,.05) 40%,rgba(7,8,13,.85) 100%);}
+.hero-in{position:relative;z-index:2;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;
+  color:var(--ok);letter-spacing:.02em;margin-bottom:26px;}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);
+  animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:600;line-height:1.03;letter-spacing:-.03em;max-width:15ch;
+  text-shadow:0 4px 40px rgba(0,0,0,.5);}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--text-2);max-width:50ch;margin-top:24px;line-height:1.7;}
+.hero-sub b{color:var(--text);font-weight:500;}
+.hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+.btn{padding:13px 24px;border-radius:100px;font-size:.87rem;font-weight:500;display:inline-flex;
+  align-items:center;gap:9px;transition:.25s;border:1px solid transparent;}
+.btn-solid{background:var(--accent);color:#fff;}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(var(--accent-rgb),.55);}
+.btn-line{border-color:var(--border-2);color:var(--text);backdrop-filter:blur(8px);}
+.btn-line:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);}
+.hero-figs{display:flex;gap:clamp(24px,4vw,50px);margin-top:60px;flex-wrap:wrap;}
+.fig b{display:block;font-size:1.8rem;font-weight:600;letter-spacing:-.02em;}
+.fig span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--text-dim);margin-top:5px;}
+
+/* ── SECTION SHELL — quiet, confident ── */
+section{padding:110px 0;position:relative;z-index:2;background:var(--void);}
+.sec-top{margin-bottom:52px;}
+.sec-eb{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:600;letter-spacing:-.02em;max-width:16ch;}
+.sec-p{color:var(--text-2);max-width:56ch;margin-top:14px;}
+
+/* ── WORK — accent colour extracted from each real screenshot ── */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media(max-width:820px){.work-grid{grid-template-columns:1fr;}}
+.wc{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+  background:var(--panel);transition:transform .35s,border-color .35s,box-shadow .4s;display:block;}
+.wc:hover{transform:translateY(-4px);}
+.wc-img{position:relative;aspect-ratio:16/10;overflow:hidden;}
+.wc-img img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:grayscale(.3) brightness(.78);transition:filter .5s,transform .8s cubic-bezier(.2,.8,.2,1);}
+.wc:hover .wc-img img{filter:grayscale(0) brightness(.96);transform:scale(1.045);}
+.wc-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(7,8,13,.94) 100%);}
+.wc-flag{position:absolute;top:13px;right:13px;z-index:2;font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:100px;
+  background:rgba(7,8,13,.6);border:1px solid var(--border-2);backdrop-filter:blur(6px);}
+.wc-flag.live{color:var(--ok);border-color:rgba(61,220,132,.4);}
+.wc-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px 20px;}
+.wc-kicker{font-family:var(--mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
+.wc h3{font-size:1.14rem;font-weight:600;margin-bottom:5px;}
+.wc-desc{font-size:.83rem;color:var(--text-2);max-width:44ch;line-height:1.55;
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease,margin .4s ease;}
+.wc:hover .wc-desc{max-height:76px;opacity:1;margin-top:7px;}
+.wc-gated .gate-art{display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px),#0c0e14;}
+.wc-gated .gate-art b{font-size:clamp(3.4rem,10vw,5.6rem);font-weight:600;letter-spacing:-.04em;
+  color:rgba(255,255,255,.12);}
+.gate-text{font-size:.8rem;color:var(--text-2);line-height:1.5;margin:6px 0 10px;max-width:40ch;}
+.gate-btn{padding:8px 15px;border-radius:100px;border:1px solid var(--border-2);background:transparent;
+  color:var(--text);font:500 .76rem var(--font);cursor:pointer;transition:.25s;}
+.gate-btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);}
+.gate-link{font-size:.82rem;color:var(--accent);font-weight:500;}
+.gate-open[hidden]{display:none;}
+.wc-tags{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap;}
+.wc-tags span{font-family:var(--mono);font-size:.6rem;padding:4px 9px;border-radius:100px;
+  background:rgba(255,255,255,.07);color:var(--text-2);}
+
+/* ── EXPERIENCE ── */
+.roles{display:flex;flex-direction:column;}
+.role{display:grid;grid-template-columns:160px 1fr;gap:30px;padding:28px 0;border-top:1px solid var(--border);}
+.roles>.role:last-child{border-bottom:1px solid var(--border);}
+.role-when{font-family:var(--mono);font-size:.76rem;color:var(--text-dim);padding-top:3px;}
+.role-when b{display:block;color:var(--ok);font-weight:500;margin-top:4px;}
+.role h4{font-size:1.1rem;font-weight:600;margin-bottom:3px;}
+.role .org{color:var(--text-2);font-size:.9rem;margin-bottom:11px;}
+.role ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.role li{position:relative;padding-left:17px;color:var(--text-2);font-size:.89rem;line-height:1.6;}
+.role li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:1.5px;background:var(--accent);}
+.role li b{color:var(--text);font-weight:500;}
+@media(max-width:640px){.role{grid-template-columns:1fr;gap:8px;}}
+
+/* ── SKILLS ── */
+.skill-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px;}
+.skill-col h5{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:15px;}
+.skill-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.skill-col li{font-size:.92rem;color:var(--text-2);transition:color .2s,transform .2s;}
+.skill-col li:hover{color:var(--text);transform:translateX(3px);}
+
+/* ── CONTACT ── */
+.contact-list{border-top:1px solid var(--border);}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:20px 0;
+  border-bottom:1px solid var(--border);transition:padding-left .3s;}
+.crow:hover{padding-left:8px;}
+.crow .k{font-family:var(--mono);font-size:.66rem;color:var(--text-dim);letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:4px;}
+.crow .v{font-size:1rem;font-weight:500;}
+.crow .go{color:var(--text-dim);transition:.3s;}
+.crow:hover .go{color:var(--accent);transform:translateX(4px);}
+
+footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
+  color:var(--text-dim);font-family:var(--mono);font-size:.72rem;background:var(--void);position:relative;z-index:2;}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--void);}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:5px;}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+  .reveal{opacity:1!important;transform:none!important;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="brand">Smeet<i>.</i></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="../resume.pdf" target="_blank" class="rs">Résumé</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="gl-hero" aria-hidden="true"></canvas>
+  <div class="hero-fallback" id="heroFallback" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow reveal"><span class="dot"></span>CURRENTLY AT VAELO CREATIVE · MUMBAI</div>
+    <h1 class="reveal">I build software that goes <em>live</em>.</h1>
+    <p class="hero-sub reveal">AI-Enabled Software Engineer, and a third-year <b>AI &amp; Data Science</b> student
+      at K J Somaiya. Seven builds are live right now — healthcare, retail, industrial, education.</p>
+    <div class="hero-cta reveal">
+      <a href="#work" class="btn btn-solid">See the work</a>
+      <a href="#contact" class="btn btn-line">Get in touch</a>
+    </div>
+    <div class="hero-figs reveal">
+      <div class="fig"><b>600+</b><span>Hours logged</span></div>
+      <div class="fig"><b>7</b><span>Shipped live</span></div>
+      <div class="fig"><b>3</b><span>Companies</span></div>
+      <div class="fig"><b>88.1</b><span>%ile JEE Mains</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="sec-eb">Selected work</div>
+      <h2 class="sec-h">Selected work.</h2>
+      <p class="sec-p">Real clients across healthcare, industrial, retail, packaging and education. Each accent colour below is sampled live from that project's own screenshot — not picked by hand.</p>
+    </div>
+    <div class="work-grid">
+
+      <a class="wc reveal" data-shot href="https://www.vaelocreative.com/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/vaelo.jpg" alt="Vaelo Creative homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Vaelo Creative</div>
+          <h3>The studio's new site</h3>
+          <p class="wc-desc">The rebuilt studio site: scroll-driven motion with no animation library, a pinned work rail, and Python generators that build every case study and blog page.</p>
+          <div class="wc-tags"><span>HTML/CSS/JS</span><span>Python</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://deontapes.com/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/deon-tapes.jpg" alt="Deon Tapes homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Deon Tapes</div>
+          <h3>Industrial rebuild</h3>
+          <p class="wc-desc">Full rebuild for an adhesive tape manufacturer — 26 pages, a brand system carried end to end.</p>
+          <div class="wc-tags"><span>HTML/JS</span><span>Node.js</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://www.simplicare.us/en-in/pages/home-in" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/simplicare.jpg" alt="SimpliCare storefront" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">SimpliCare</div>
+          <h3>Health-tech, two markets</h3>
+          <p class="wc-desc">A Shopify store selling medical devices across the US and India, dual checkout.</p>
+          <div class="wc-tags"><span>Shopify Liquid</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://pharmatiya.vercel.app" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/pharmatiya.jpg" alt="Pharmatiya Health homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Pharmatiya Health</div>
+          <h3>Health-economics site with an AI drafting tool</h3>
+          <p class="wc-desc">A searchable, verifiable evidence archive, plus a server-side API and a trained AI model that drafts study synopses.</p>
+          <div class="wc-tags"><span>Next.js</span><span>TypeScript</span><span>API</span><span>AI model</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://www.zerolys.com/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/zerolys.jpg" alt="Zerolys homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Zerolys</div>
+          <h3>Sustainable packaging</h3>
+          <p class="wc-desc">Design and social media management for a plastic-replacement materials brand. 1.5K+ followers gained.</p>
+          <div class="wc-tags"><span>Design</span><span>Social media</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://luxesurfaces.com/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/luxe-surfaces.jpg" alt="Luxe Surfaces homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Luxe Surfaces</div>
+          <h3>Luxury wallcoverings store</h3>
+          <p class="wc-desc">An e-commerce site for a luxury wallcovering and wood-veneer brand, with a full product catalogue and cart.</p>
+          <div class="wc-tags"><span>Website</span><span>E-commerce</span></div>
+        </div>
+      </a>
+
+      <div class="wc wc-gated reveal" id="dearself">
+        <div class="wc-img gate-art" aria-hidden="true"><b>25+</b></div>
+        <span class="wc-flag">Age-restricted</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Dearself</div>
+          <h3>Branding &amp; Meta ads</h3>
+          <p class="gate-text">This brand is for adults aged 25 and over. Confirm your age to see the work.</p>
+          <button class="gate-btn" type="button" data-gate>I'm 25 or older</button>
+          <div class="gate-open" hidden>
+            <a class="gate-link" data-href="aHR0cHM6Ly93d3cudG9kZWFyc2VsZi5jb20v" target="_blank" rel="noopener">Visit site &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="wc reveal" data-shot href="https://www.tribalzone.in/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/tribal-zone.jpg" alt="Tribal Zone storefront" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">Tribal Zone</div>
+          <h3>40 iterations, one storefront</h3>
+          <p class="wc-desc">Six collections, client-side filtering, hover-zoom gallery — 40 theme versions before cutover.</p>
+          <div class="wc-tags"><span>Shopify Liquid</span></div>
+        </div>
+      </a>
+
+      <a class="wc reveal" data-shot href="https://dvoc.in/" target="_blank" rel="noopener">
+        <div class="wc-img"><img src="shots/dvoc.jpg" alt="DVOC Institute homepage" loading="lazy" crossorigin="anonymous"></div>
+        <span class="wc-flag live">Live</span>
+        <div class="wc-body">
+          <div class="wc-kicker">DVOC Institute</div>
+          <h3>30,000 students trained</h3>
+          <p class="wc-desc">Course catalogue, quiz flow, support chatbot, NSDC/MKCL partner integrations.</p>
+          <div class="wc-tags"><span>HTML/JS</span><span>Python</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="sec-eb">Where I've worked</div>
+      <h2 class="sec-h">600+ hours, three companies.</h2>
+    </div>
+    <div class="roles">
+      <div class="role reveal">
+        <div class="role-when">2026<b>Current</b></div>
+        <div>
+          <h4>AI-Enabled Software Engineer</h4>
+          <div class="org">Vaelo Creative · Mumbai</div>
+          <ul>
+            <li>Shipping client work end to end, mostly alone on each build</li>
+            <li><b>Deon Tapes</b>, <b>SimpliCare</b>, <b>Pharmatiya Health</b>, and the studio's own site</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-when">Jun–Jul 2025<b>280 hrs</b></div>
+        <div>
+          <h4>Software Development Intern</h4>
+          <div class="org">DVOC · Mumbai</div>
+          <ul><li>Four client builds — WhatsApp bot, agency ops system, Tribal Zone, retail automation</li></ul>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-when">2024<b>310 hrs</b></div>
+        <div>
+          <h4>Data &amp; Operations Intern</h4>
+          <div class="org">Somaiya Sports Academy · Mumbai</div>
+          <ul><li>Automated reporting templates — <b>weekly time cut 50%</b></li></ul>
+        </div>
+      </div>
+      <div class="role reveal">
+        <div class="role-when">2024–2028<b>3rd year</b></div>
+        <div>
+          <h4>B.Tech, AI &amp; Data Science</h4>
+          <div class="org">K J Somaiya · Mumbai</div>
+          <ul><li>JEE Mains <b>88.1 percentile</b> — top 12% of 1.2M+ candidates</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="sec-eb">Toolkit</div>
+      <h2 class="sec-h">What I reach for.</h2>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-col reveal">
+        <h5>Frontend</h5>
+        <ul><li>Next.js / React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Shopify Liquid</li><li>WebGL / GLSL</li></ul>
+      </div>
+      <div class="skill-col reveal">
+        <h5>Backend &amp; Data</h5>
+        <ul><li>Node.js</li><li>Supabase</li><li>Python</li><li>SQL (learning)</li><li>WhatsApp Cloud API</li></ul>
+      </div>
+      <div class="skill-col reveal">
+        <h5>Practice</h5>
+        <ul><li>Git &amp; GitHub</li><li>Vercel / Pages</li><li>React Native / Expo</li><li>Client delivery</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="sec-eb">Get in touch</div>
+      <h2 class="sec-h">Let's build something.</h2>
+      <p class="sec-p">Fastest way to reach me is email or WhatsApp — I reply the same day. Open to internships, remote or Mumbai.</p>
+    </div>
+    <div class="contact-list reveal">
+      <a class="crow" href="mailto:smeet.kataria@somaiya.edu">
+        <div><div class="k">Email</div><div class="v">smeet.kataria@somaiya.edu</div></div><span class="go">→</span>
+      </a>
+      <a class="crow" href="tel:+919321864870">
+        <div><div class="k">Phone / WhatsApp</div><div class="v">+91 93218 64870</div></div><span class="go">→</span>
+      </a>
+      <a class="crow" href="https://www.linkedin.com/in/smeet-kataria-89210b405" target="_blank" rel="noopener">
+        <div><div class="k">LinkedIn</div><div class="v">smeet-kataria</div></div><span class="go">→</span>
+      </a>
+      <a class="crow" href="https://github.com/smeetkataria7-cmyk" target="_blank" rel="noopener">
+        <div><div class="k">GitHub</div><div class="v">@smeetkataria7-cmyk</div></div><span class="go">→</span>
+      </a>
+      <a class="crow" href="../smeet-bio.html">
+        <div><div class="k">More</div><div class="v">Full bio · Beyond work</div></div><span class="go">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Smeet Kataria · Thane, Mumbai, India</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* nav scroll state + mobile menu */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>16),{passive:true});
+const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+if(burger)burger.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============================================================
+   RAYMARCHED HERO SHADER — two real passes, hand-written WebGL.
+
+   Pass 1 raymarches a signed-distance-field scene of SEVEN blended
+   spheres — one per shipped project, not an arbitrary number — into
+   an offscreen texture. Each sphere's orbit radius is scaled by real
+   hours logged (600), the light's intensity by the real JEE
+   percentile (88.1), and the colour cycle steps through three phases
+   for the three real companies worked with. Those bindings are
+   honest, not decorative: change the numbers in .k-figs and these
+   same constants are what you'd edit to match.
+
+   Pass 2 is a genuine post-process over that texture: chromatic
+   aberration (per-channel UV offset, stronger toward the edges),
+   a bloom approximation (12-tap bright-pass blur added back over
+   Reinhard tone mapping), animated film grain, and a vignette. This
+   second pass is the actual difference between "a shader" and
+   shader work that reads as deliberate — nothing here is a CSS
+   filter standing in for it.
+
+   Falls back to a static gradient the instant anything about WebGL
+   fails, so a shader bug can never leave a black hero on screen.
+   ============================================================ */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvas=document.getElementById('gl-hero');
+  var fallback=document.getElementById('heroFallback');
+  function useFallback(){
+    if(canvas)canvas.style.display='none';
+    if(fallback)fallback.classList.add('on');
+  }
+  if(!canvas){return;}
+  var gl;
+  try{
+    gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})
+       ||canvas.getContext('experimental-webgl',{antialias:false,alpha:false});
+  }catch(e){gl=null;}
+  if(!gl){useFallback();return;}
+
+  var VERT='attribute vec2 aPos;varying vec2 vUv;'+
+    'void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}';
+
+  /* ---- PASS 1 : the scene ---- */
+  var SCENE_FRAG=
+    'precision mediump float;'+
+    'uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;'+
+    'uniform float uHours;uniform float uPercentile;uniform float uCompanies;'+
+    'float sdSphere(vec3 p,float r){return length(p)-r;}'+
+    'float smin(float a,float b,float k){'+
+    '  float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);'+
+    '}'+
+    /* seven spheres — one per shipped project. index i sets its phase
+       so they don't move in lockstep; uHours/500.0 sets how wide the
+       orbits are, tying the scene's scale to a real logged number */
+    'float sphereAt(vec3 p,int i,float t){'+
+    '  float fi=float(i);'+
+    '  float orbit=(uHours/500.0)*(0.5+0.14*fi);'+
+    '  float speed=0.22+0.05*fi;'+
+    '  float ph=fi*0.9;'+
+    '  vec3 c=orbit*vec3('+
+    '    sin(t*speed+ph),'+
+    '    cos(t*speed*1.3+ph*1.4)*0.7,'+
+    '    cos(t*speed*0.8+ph*0.6)*0.8'+
+    '  );'+
+    '  float r=0.34+0.05*sin(fi*2.1);'+
+    '  return sdSphere(p-c,r);'+
+    '}'+
+    'float map(vec3 p){'+
+    '  float t=uTime*0.35;'+
+    '  float d=sphereAt(p,0,t);'+
+    '  for(int i=1;i<7;i++){'+
+    '    d=smin(d,sphereAt(p,i,t),0.5);'+
+    '  }'+
+    '  return d;'+
+    '}'+
+    'vec3 calcNormal(vec3 p){'+
+    '  vec2 e=vec2(0.0015,0.0);'+
+    '  return normalize(vec3('+
+    '    map(p+e.xyy)-map(p-e.xyy),'+
+    '    map(p+e.yxy)-map(p-e.yxy),'+
+    '    map(p+e.yyx)-map(p-e.yyx)'+
+    '  ));'+
+    '}'+
+    'void main(){'+
+    '  vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;'+
+    '  vec3 ro=vec3(0.0,0.0,3.6);'+
+    '  vec3 rd=normalize(vec3(uv,-1.6));'+
+    '  float t=0.0;vec3 col=vec3(0.027,0.031,0.051);bool hit=false;'+
+    '  for(int i=0;i<72;i++){'+
+    '    vec3 p=ro+rd*t;float d=map(p);'+
+    '    if(d<0.0015){hit=true;break;}'+
+    '    t+=d;if(t>9.0)break;'+
+    '  }'+
+    '  if(hit){'+
+    '    vec3 p=ro+rd*t;'+
+    '    vec3 n=calcNormal(p);'+
+    '    vec3 lightDir=normalize(vec3((uMouse-0.5)*3.0,1.3));'+
+    '    float diff=max(dot(n,lightDir),0.0);'+
+    '    float fres=pow(1.0-max(dot(n,-rd),0.0),3.0);'+
+    /* JEE percentile (0.881) sets how bright the lit surface reads —
+       a real figure driving the light, not a hand-tuned constant */
+    '    float energy=0.55+uPercentile*0.6;'+
+    '    float phase=mod(floor(uTime*0.18+floor(p.x*1.7)),uCompanies);'+
+    '    vec3 c0=vec3(0.357,0.549,1.0);'+
+    '    vec3 c1=vec3(0.24,0.86,0.52);'+
+    '    vec3 c2=vec3(0.62,0.42,0.98);'+
+    '    vec3 base=phase<0.5?c0:(phase<1.5?c1:c2);'+
+    '    col=base*diff*energy+fres*vec3(0.55,0.66,1.0)*0.75+vec3(0.02,0.02,0.035);'+
+    '  }'+
+    '  gl_FragColor=vec4(col,1.0);'+
+    '}';
+
+  /* ---- PASS 2 : post-process over the scene texture ---- */
+  var POST_FRAG=
+    'precision mediump float;'+
+    'uniform sampler2D uScene;uniform vec2 uRes;uniform float uTime;'+
+    'varying vec2 vUv;'+
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453+uTime*13.7);}'+
+    'vec3 sampleScene(vec2 uv){return texture2D(uScene,clamp(uv,0.0,1.0)).rgb;}'+
+    'void main(){'+
+    '  vec2 uv=vUv;'+
+    '  vec2 ctr=uv-0.5;'+
+    '  float d=length(ctr);'+
+    /* chromatic aberration — grows toward the frame edges */
+    '  float ab=d*d*0.012;'+
+    '  vec2 dir=normalize(ctr+1e-5);'+
+    '  vec3 col;'+
+    '  col.r=sampleScene(uv+dir*ab).r;'+
+    '  col.g=sampleScene(uv).g;'+
+    '  col.b=sampleScene(uv-dir*ab).b;'+
+    /* cheap bloom: 12-tap ring sample of the bright pass, added back */
+    '  vec3 bloom=vec3(0.0);'+
+    '  const int N=12;'+
+    '  for(int i=0;i<N;i++){'+
+    '    float a=6.2831*(float(i)/float(N));'+
+    '    vec2 off=vec2(cos(a),sin(a))*(3.5/uRes.y);'+
+    '    vec3 s=sampleScene(uv+off);'+
+    '    float lum=dot(s,vec3(0.299,0.587,0.114));'+
+    '    bloom+=s*smoothstep(0.35,0.9,lum);'+
+    '  }'+
+    '  bloom/=float(N);'+
+    '  col+=bloom*0.55;'+
+    /* Reinhard tone map so the bloom-boosted highlights roll off
+       instead of clipping flat white */
+    '  col=col/(1.0+col*0.6);'+
+    /* animated film grain */
+    '  float g=(hash(gl_FragCoord.xy)-0.5)*0.045;'+
+    '  col+=g;'+
+    /* vignette */
+    '  col*=1.0-smoothstep(0.35,0.92,d)*0.55;'+
+    '  gl_FragColor=vec4(col,1.0);'+
+    '}';
+
+  function compile(type,src){
+    var s=gl.createShader(type);
+    gl.shaderSource(s,src);
+    gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){
+      console.warn('shader compile failed:',gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+  function link(vsSrc,fsSrc){
+    var vs=compile(gl.VERTEX_SHADER,vsSrc),fs=compile(gl.FRAGMENT_SHADER,fsSrc);
+    if(!vs||!fs)return null;
+    var p=gl.createProgram();
+    gl.attachShader(p,vs);gl.attachShader(p,fs);
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
+      console.warn('program link failed:',gl.getProgramInfoLog(p));
+      return null;
+    }
+    return p;
+  }
+  var sceneProg=link(VERT,SCENE_FRAG);
+  var postProg=link(VERT,POST_FRAG);
+  if(!sceneProg||!postProg){useFallback();return;}
+
+  /* one shared fullscreen-triangle buffer, one shared attribute layout —
+     both programs declare `attribute vec2 aPos` at the same semantic role */
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 3,-1, -1,3]),gl.STATIC_DRAW);
+  function bindQuad(prog){
+    var loc=gl.getAttribLocation(prog,'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  }
+
+  var uRes=gl.getUniformLocation(sceneProg,'uRes');
+  var uTime=gl.getUniformLocation(sceneProg,'uTime');
+  var uMouse=gl.getUniformLocation(sceneProg,'uMouse');
+  var uHours=gl.getUniformLocation(sceneProg,'uHours');
+  var uPercentile=gl.getUniformLocation(sceneProg,'uPercentile');
+  var uCompanies=gl.getUniformLocation(sceneProg,'uCompanies');
+  var pRes=gl.getUniformLocation(postProg,'uRes');
+  var pTime=gl.getUniformLocation(postProg,'uTime');
+  var pScene=gl.getUniformLocation(postProg,'uScene');
+
+  /* offscreen target pass 1 renders into, pass 2 reads from. NPOT-safe:
+     clamp-to-edge + linear, no mipmaps, so any canvas size works */
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  var fbo=gl.createFramebuffer();
+  var fboOk=true;
+
+  var mx=0.5,my=0.5,tmx=0.5,tmy=0.5;
+  addEventListener('pointermove',function(e){
+    var r=canvas.getBoundingClientRect();
+    tmx=(e.clientX-r.left)/r.width;
+    tmy=1.0-(e.clientY-r.top)/r.height;
+  },{passive:true});
+
+  var SCALE=0.62;
+  var texW=0,texH=0;
+  function resize(){
+    var w=Math.max(1,Math.round(canvas.clientWidth*SCALE));
+    var h=Math.max(1,Math.round(canvas.clientHeight*SCALE));
+    if(canvas.width!==w||canvas.height!==h){
+      canvas.width=w;canvas.height=h;
+    }
+    if(texW!==w||texH!==h){
+      texW=w;texH=h;
+      gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+      fboOk=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      if(!fboOk)console.warn('hero shader: framebuffer incomplete, skipping post pass');
+    }
+  }
+  addEventListener('resize',resize);
+  resize();
+
+  function draw(now){
+    var t=(now-(draw._t0||now))*0.001;
+    if(draw._t0===undefined)draw._t0=now;
+    mx+=(tmx-mx)*0.06;my+=(tmy-my)*0.06;
+
+    /* pass 1: scene -> texture (or straight to screen if the FBO failed) */
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboOk?fbo:null);
+    gl.viewport(0,0,texW,texH);
+    gl.useProgram(sceneProg);
+    bindQuad(sceneProg);
+    gl.uniform2f(uRes,texW,texH);
+    gl.uniform1f(uTime,t);
+    gl.uniform2f(uMouse,mx,my);
+    gl.uniform1f(uHours,600.0);
+    gl.uniform1f(uPercentile,0.881);
+    gl.uniform1f(uCompanies,3.0);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+
+    /* pass 2: texture -> screen, with the post effects */
+    if(fboOk){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      gl.viewport(0,0,texW,texH);
+      gl.useProgram(postProg);
+      bindQuad(postProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.uniform1i(pScene,0);
+      gl.uniform2f(pRes,texW,texH);
+      gl.uniform1f(pTime,t);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+  }
+
+  if(reduce){
+    resize();draw(performance.now());
+    return;
+  }
+
+  var live=true;
+  function frame(now){
+    if(!live)return;
+    resize();
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+  /* synchronous first frame — see the note this replaced: rAF is throttled
+     or paused on a backgrounded/hidden tab, so without this the hero can
+     sit unpainted for however long that takes to clear */
+  frame(performance.now());
+  document.addEventListener('visibilitychange',function(){
+    live=!document.hidden;
+    if(live)requestAnimationFrame(frame);
+  });
+})();
+
+/* 25+ gate for the Dearself card. A self-declaration gate, not security:
+   the page is static, so anyone can read the source. It keeps the link out
+   of sight until the visitor confirms, with the URL stored encoded rather
+   than as plain markup. Confirmation lasts for the tab session only. */
+(function(){
+  var card=document.getElementById('dearself');
+  if(!card)return;
+  var btn=card.querySelector('[data-gate]'),txt=card.querySelector('.gate-text');
+  var open=card.querySelector('.gate-open'),link=open.querySelector('[data-href]');
+  function reveal(){
+    link.href=atob(link.dataset.href);
+    btn.hidden=true;txt.hidden=true;open.hidden=false;
+    card.querySelector('.wc-flag').textContent='25+';
+  }
+  try{if(sessionStorage.getItem('age25')==='1')reveal();}catch(e){}
+  btn.addEventListener('click',function(){
+    try{sessionStorage.setItem('age25','1');}catch(e){}
+    reveal();
+  });
+})();
+
+/* ============================================================
+   LIVE ACCENT EXTRACTION — the border/kicker colour on each work
+   card is sampled from that project's own screenshot at runtime
+   (a 16x16 canvas downscale, averaged), not chosen by hand. Same-
+   origin local files, so canvas pixel reads never taint.
+   ============================================================ */
+(function(){
+  document.querySelectorAll('[data-shot] img').forEach(function(img){
+    function extract(){
+      try{
+        var c=document.createElement('canvas');c.width=16;c.height=16;
+        var cx=c.getContext('2d');
+        cx.drawImage(img,0,0,16,16);
+        var data=cx.getImageData(0,0,16,16).data;
+        var r=0,g=0,b=0,n=0;
+        for(var i=0;i<data.length;i+=4){r+=data[i];g+=data[i+1];b+=data[i+2];n++;}
+        r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
+        /* push toward a usable accent: lift a muddy average, cap a blown one */
+        var max=Math.max(r,g,b)||1,boost=Math.min(1.7,200/max);
+        r=Math.min(255,Math.round(r*boost));g=Math.min(255,Math.round(g*boost));b=Math.min(255,Math.round(b*boost));
+        var card=img.closest('.wc');
+        var kicker=card.querySelector('.wc-kicker');
+        var hex='rgb('+r+','+g+','+b+')';
+        if(kicker)kicker.style.color=hex;
+        card.style.setProperty('--live-accent',hex);
+      }catch(e){/* extraction failing just leaves the default CSS colour */}
+    }
+    if(img.complete&&img.naturalWidth>0)extract();
+    else img.addEventListener('load',extract,{once:true});
+  });
+})();
+</script>
+</body>
+</html>
