@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 .b:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .b.dk{background:var(--ink);color:var(--soft)}
 .stage{position:relative;justify-self:center;width:min(440px,86vw);cursor:pointer;user-select:none}
-.photo{position:relative;z-index:1;width:84%;margin:0 auto;aspect-ratio:4/5;border-radius:46% 54% 36% 36%/38% 38% 22% 22%;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#5fa0ad;transition:transform .15s ease-out;will-change:transform}.photo img{width:100%;height:100%;object-fit:cover;display:block}.glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.35),transparent 55%);mix-blend-mode:soft-light;pointer-events:none}
+.photo{position:relative;z-index:1;width:84%;margin:0 auto;aspect-ratio:4/5;border-radius:46% 54% 36% 36%/38% 38% 22% 22%;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#5fa0ad;transition:transform .15s ease-out;will-change:transform}.photo img,.photo canvas{width:100%;height:100%;object-fit:cover;display:block}.photo canvas{position:absolute;inset:0;display:none}.glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.35),transparent 55%);mix-blend-mode:soft-light;pointer-events:none}
 .blob{position:absolute;inset:8% 4% 0;background:#fff;border:3px solid var(--ink);border-radius:46% 54% 42% 58%/50% 44% 56% 50%;box-shadow:6px 6px 0 var(--ink)}
 .head{transition:transform .12s ease-out}
 .bubble{z-index:3;position:absolute;right:-6px;top:2%;max-width:200px;background:#fff;border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);transform-origin:bottom left;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
@@ -111,7 +111,7 @@ footer{background:var(--ink);color:#9d9885;text-align:center;padding:0 0 30px;fo
     </div>
     <div class="stage" id="stage" role="img" aria-label="Portrait of Smeet. Move your mouse to tilt it, click for a message.">
       <div class="blob"></div>
-      <div class="photo" id="photo"><img src="me.jpg" alt="Smeet Kataria"><span class="glare"></span></div>
+      <div class="photo" id="photo"><img id="faceimg" src="me.jpg" alt="Smeet Kataria"><canvas id="face" width="720" height="900" aria-hidden="true"></canvas><span class="glare"></span></div>
       <div class="stk s1 script"><b>1100+</b>hours logged</div>
       <div class="stk s2 script"><b>9</b>projects live</div>
       <div class="bubble" id="bubble">Hey! Move your mouse 👀</div>
@@ -192,6 +192,76 @@ $('#stage').addEventListener('click',function(){
   li=(li+1)%lines.length;
   var n=b.cloneNode(true);n.textContent=lines[li];b.replaceWith(n);b=n;
 });
+
+
+/* live face: eyes track, blinking, smile on hover, brows on click (WebGL warp of the real photo) */
+var face=$('#face'),fimg=$('#faceimg'),live={mx:0,my:0,tx:0,ty:0,smile:0,tsmile:0,brow:0,blink:0,t0:0};
+(function(){
+  if(reduce)return;
+  var gl=face.getContext('webgl')||face.getContext('experimental-webgl');if(!gl)return;
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+  var vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}');
+  var fs=sh(gl.FRAGMENT_SHADER,[
+  'precision mediump float;varying vec2 v;uniform sampler2D T;uniform vec2 M;uniform float S,B,K,L,Z;',
+  'const vec2 R=vec2(720.,900.);',
+  'float blob(vec2 p,vec2 c,vec2 r){float d=length((p-c)/r);return 1.-smoothstep(.55,1.,d);}',
+  'void main(){',
+  ' vec2 p=v*R;vec2 q=p;',
+  ' vec2 el=vec2(277.,344.),er=vec2(441.,340.),mc=vec2(361.,516.);',
+  ' float face=blob(p,vec2(360.,400.),vec2(250.,330.));',
+  ' q-=M*vec2(7.,3.5)*face;',                     // head turn
+  ' q.y-=sin(Z*1.6)*1.4*face;',                  // breathing
+  ' float wl=blob(p,el,vec2(36.,22.)),wr=blob(p,er,vec2(36.,22.));',
+  ' q-=M*vec2(6.5,4.)*(wl+wr);',                 // pupils follow
+  ' float bl=blob(p,vec2(el.x,el.y-4.),vec2(46.,32.))+blob(p,vec2(er.x,er.y-4.),vec2(46.,32.));',
+  ' bl=clamp(bl,0.,1.);',
+  ' vec2 lid=vec2(q.x,el.y-30.);',                 // skin row above the eye
+  ' vec3 col=texture2D(T,q/R).rgb;',
+  ' vec3 skin=texture2D(T,vec2(q.x,el.y-30.)/R).rgb;',
+  ' float shut=smoothstep(0.,1.,B)*bl;',
+  ' col=mix(col,skin,shut);',
+  ' float wc=blob(p,mc+vec2(58.,-4.),vec2(46.,34.)),wcl=blob(p,mc-vec2(58.,4.),vec2(46.,34.));',
+  ' vec2 q2=q;q2.y+=S*9.*(wc+wcl);q2.x+=S*6.*(wc-wcl);', // smile lifts corners
+  ' col=mix(col,texture2D(T,q2/R).rgb,clamp(wc+wcl,0.,1.));',
+  ' float wb=blob(p,vec2(277.,306.),vec2(52.,22.))+blob(p,vec2(441.,302.),vec2(52.,22.));',
+  ' vec2 q3=q;q3.y+=K*9.*wb;',                     // brows lift
+  ' col=mix(col,texture2D(T,q3/R).rgb,clamp(wb,0.,1.));',
+  ' gl_FragColor=vec4(col,1.);}'
+  ].join('\n'));
+  if(!vs||!fs)return;
+  var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var tex=gl.createTexture(),u={};['T','M','S','B','K','L','Z'].forEach(function(n){u[n]=gl.getUniformLocation(pr,n)});
+  function start(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,fimg);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(u.T,0);face.style.display='block';fimg.style.visibility='hidden';
+    gl.viewport(0,0,face.width,face.height);
+    (function loop(t){
+      live.mx+=(live.tx-live.mx)*.12;live.my+=(live.ty-live.my)*.12;
+      live.smile+=(live.tsmile-live.smile)*.1;live.brow*=.94;
+      gl.uniform2f(u.M,live.mx,live.my);gl.uniform1f(u.S,live.smile);gl.uniform1f(u.B,live.blink);gl.uniform1f(u.K,live.brow);gl.uniform1f(u.Z,t/1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop)
+    })(0);
+  }
+  if(fimg.complete&&fimg.naturalWidth)start();else fimg.addEventListener('load',start);
+})();
+/* feed the rig: pointer target, hover smile, click brows, random blinks */
+(function(){
+  var st=document.getElementById('stage');
+  function aim(x,y){var r=st.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.4;live.tx=Math.max(-1,Math.min(1,(x-cx)/(innerWidth*.35)));live.ty=Math.max(-1,Math.min(1,(y-cy)/(innerHeight*.35)))}
+  addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)});
+  st.addEventListener('pointerenter',function(){live.tsmile=1});st.addEventListener('pointerleave',function(){live.tsmile=.25});
+  live.tsmile=.25;
+  st.addEventListener('click',function(){live.brow=1;live.tsmile=1;setTimeout(function(){live.tsmile=.25},1400)});
+  function blinkNow(){var t0=performance.now();(function f(t){var k=(t-t0)/170;live.blink=k<.5?k*2:Math.max(0,2-k*2);if(k<1)requestAnimationFrame(f);else live.blink=0})(t0)}
+  (function loop(){blinkNow();setTimeout(loop,2200+Math.random()*3000)})();
+})();
 
 /* reveal */
 var rio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}})},{threshold:.12});
