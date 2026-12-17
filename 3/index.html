@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smeet Kataria — Web Developer & AI-Enabled Software Engineer</title>
+<meta name="description" content="Smeet Kataria, AI-Enabled Software Engineer at Vaelo Creative, Mumbai. Websites, Shopify stores and automation. 1100+ internship hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd23f;--ink:#1b1a17;--cream:#fff8e1;--mute:#6a6554;--pink:#ff6fa5;--line:rgba(27,26,23,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.script{font-family:'Caveat',cursive;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* pill nav */
+.pill{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;background:#fff;border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+.pill a{padding:8px 18px;border-radius:99px;font-size:.88rem;font-weight:500;transition:background .2s}
+.pill a:hover,.pill a.hot{background:var(--sun)}
+
+/* hero */
+.hero{background:var(--sun);min-height:100vh;display:grid;align-items:center;padding:100px 0 50px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 55%,rgba(255,255,255,.55),transparent 55%),repeating-linear-gradient(90deg,transparent 0 59px,rgba(27,26,23,.05) 59px 60px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;position:relative}
+.hi{font-size:1.1rem;font-weight:500;margin-bottom:-6px}
+.name{font-size:clamp(5.5rem,17vw,12.5rem);line-height:.82;letter-spacing:-.01em;display:flex}
+.name span{display:inline-block;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-120%) rotate(-12deg);opacity:0}}
+.role{margin:20px 0 14px;font-size:1.3rem;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.role em{font-style:normal;background:var(--ink);color:var(--sun);padding:2px 14px;border-radius:99px;font-size:1rem}
+.lead{max-width:44ch;color:#3b382c;margin-bottom:26px}
+.lead b{color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border:2px solid var(--ink);border-radius:99px;font-weight:700;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.b:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.b.dk{background:var(--ink);color:var(--sun)}
+.stage{position:relative;justify-self:center;width:min(440px,86vw);cursor:pointer;user-select:none}
+.stage svg{width:100%;height:auto;display:block;overflow:visible;position:relative;z-index:1}
+.blob{position:absolute;inset:8% 4% 0;background:#fff;border:3px solid var(--ink);border-radius:46% 54% 42% 58%/50% 44% 56% 50%;box-shadow:6px 6px 0 var(--ink)}
+.head{transition:transform .12s ease-out}
+.bubble{position:absolute;right:-6px;top:2%;max-width:200px;background:#fff;border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);transform-origin:bottom left;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:.72rem;color:var(--mute);white-space:nowrap}
+.stk{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:.8rem;box-shadow:3px 3px 0 var(--ink);animation:bob 4.5s ease-in-out infinite}
+.stk b{display:block;font-size:1.3rem;line-height:1.1}
+.s1{left:-4%;top:28%;transform:rotate(-6deg)}.s2{right:-2%;bottom:16%;transform:rotate(5deg);animation-delay:-2s;background:var(--pink)}
+@keyframes bob{50%{translate:0 -8px}}
+
+/* marquee */
+.mq{background:var(--ink);color:var(--sun);overflow:hidden;padding:16px 0;border-block:3px solid var(--ink);font-weight:700;font-size:1.15rem;white-space:nowrap}
+.mq div{display:inline-flex;gap:40px;animation:mq 26s linear infinite;padding-right:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:100px 0}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1;margin-bottom:10px}
+h2 .script{color:var(--pink);font-size:1.25em}
+.sub{color:var(--mute);margin-bottom:36px;max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
+.card .im{aspect-ratio:2/1;overflow:hidden;border-bottom:2.5px solid var(--ink);background:var(--sun);position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.live{position:absolute;top:10px;left:10px;background:var(--sun);border:2px solid var(--ink);border-radius:99px;font-size:.68rem;font-weight:700;padding:2px 10px}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .k{font-size:.72rem;font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:.06em;-webkit-text-stroke:.3px var(--ink)}
+.cb h3{font-size:1.18rem;line-height:1.2;letter-spacing:-.02em}
+.cb p{font-size:.9rem;color:var(--mute);flex:1}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg span{font-size:.7rem;border:1.5px solid var(--ink);border-radius:99px;padding:2px 9px;font-weight:500}
+.gated .im{display:grid;place-items:center;font-size:4.2rem;font-weight:700;background:repeating-linear-gradient(45deg,var(--sun) 0 12px,#ffe27a 12px 24px)}
+.gbtn{margin-top:8px;padding:9px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--sun);border-radius:99px;font:inherit;font-weight:700;cursor:pointer;font-size:.85rem;align-self:flex-start}
+.glink{font-weight:700;text-decoration:underline}
+
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.tl{background:var(--sun);border:2.5px solid var(--ink);border-radius:22px;padding:24px;box-shadow:5px 5px 0 var(--ink)}
+.tl .yr{font-size:3.4rem;line-height:1}
+.tl .h{font-weight:700;font-size:.8rem;background:var(--ink);color:var(--sun);display:inline-block;border-radius:99px;padding:2px 10px;margin:6px 0}
+.tl h3{font-size:1.2rem;line-height:1.2}
+.tl .o{font-size:.9rem;color:#4a4636;margin-bottom:6px}
+.tl li{margin-left:16px;font-size:.88rem;color:#3b382c}
+
+.cta{background:var(--ink);color:var(--cream);text-align:center;border-radius:36px 36px 0 0;padding:90px 0 70px}
+.cta .big{font-size:clamp(3rem,9vw,7rem);line-height:.95;letter-spacing:-.03em;font-weight:700}
+.cta .big span{color:var(--sun)}
+.cl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.cl .b{box-shadow:3px 3px 0 var(--sun);border-color:var(--sun)}
+footer{background:var(--ink);color:#9d9885;text-align:center;padding:0 0 30px;font-size:.8rem}
+.reveal{opacity:0;transform:translateY(26px) rotate(.6deg);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;width:min(300px,70vw)}.grid,.timeline{grid-template-columns:1fr 1fr}.hero{padding-top:90px}.pill a{padding:8px 12px}}
+@media(max-width:600px){.grid,.timeline{grid-template-columns:1fr}.name{font-size:30vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="pill"><a href="#top" class="hot">Home</a><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="hi">Hi, I'm</div>
+      <div class="name script" aria-label="Smeet"><span style="animation-delay:.05s">S</span><span style="animation-delay:.12s">m</span><span style="animation-delay:.19s">e</span><span style="animation-delay:.26s">e</span><span style="animation-delay:.33s">t</span></div>
+      <div class="role">a web developer <em>AI-enabled</em> software engineer</div>
+      <p class="lead">I build <b>websites, Shopify stores and automations</b> that go live. Third-year AI &amp; Data Science student at K J Somaiya, working at Vaelo Creative in Mumbai, with <b>1100+ hours</b> of real client work.</p>
+      <div class="btns"><a class="b dk" href="#work">See my work →</a><a class="b" href="../resume.pdf">Résumé</a><a class="b" href="#contact">Say hi</a></div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Illustrated portrait of Smeet whose eyes follow your cursor. Click for a message.">
+      <div class="blob"></div>
+      <svg viewBox="0 0 400 470" id="me">
+        <!-- body -->
+        <path d="M30 470 C34 400 80 372 140 362 L260 362 C320 372 366 400 370 470 Z" fill="#23262e"/>
+        <path d="M150 362 L200 410 L250 362 Z" fill="#e4e0d6"/>
+        <path d="M200 410 L200 470" stroke="#9aa0ab" stroke-width="5"/>
+        <rect x="162" y="318" width="76" height="60" rx="26" fill="#c98a5e"/>
+        <g id="head">
+          <!-- ears -->
+          <ellipse cx="96" cy="212" rx="15" ry="24" fill="#c98a5e"/><ellipse cx="304" cy="212" rx="15" ry="24" fill="#c98a5e"/>
+          <!-- face -->
+          <path d="M102 190 C102 110 150 76 200 76 C250 76 298 110 298 190 L298 232 C298 296 252 338 200 338 C148 338 102 296 102 232 Z" fill="#d89a6c"/>
+          <!-- hair -->
+          <path d="M96 196 C84 116 128 58 200 56 C272 58 318 116 304 196 C296 160 284 134 264 120 C236 138 184 138 152 118 C124 138 106 160 96 196 Z" fill="#17161a"/>
+          <path d="M132 84 C150 52 182 46 206 50 C240 44 276 64 284 92 C256 78 214 82 176 76 C158 74 144 78 132 84 Z" fill="#17161a"/>
+          <!-- brows -->
+          <path d="M138 168 Q162 156 186 166" stroke="#17161a" stroke-width="7" stroke-linecap="round" fill="none" id="bl"/>
+          <path d="M214 166 Q238 156 262 168" stroke="#17161a" stroke-width="7" stroke-linecap="round" fill="none" id="br"/>
+          <!-- eyes -->
+          <g id="eyes">
+            <ellipse cx="162" cy="198" rx="19" ry="15" fill="#fff"/><ellipse cx="238" cy="198" rx="19" ry="15" fill="#fff"/>
+            <circle class="pu" cx="162" cy="198" r="9" fill="#2a1a10"/><circle class="pu" cx="238" cy="198" r="9" fill="#2a1a10"/>
+            <circle class="pu2" cx="165" cy="194" r="3" fill="#fff"/><circle class="pu2" cx="241" cy="194" r="3" fill="#fff"/>
+            <rect id="lidL" x="141" y="181" width="42" height="34" rx="16" fill="#d89a6c" transform-origin="162 181" style="transform:scaleY(0)"/>
+            <rect id="lidR" x="217" y="181" width="42" height="34" rx="16" fill="#d89a6c" transform-origin="238 181" style="transform:scaleY(0)"/>
+          </g>
+          <!-- glasses -->
+          <g fill="rgba(255,255,255,.14)" stroke="#9aa5b4" stroke-width="3">
+            <rect x="130" y="176" width="64" height="48" rx="14"/><rect x="206" y="176" width="64" height="48" rx="14"/>
+            <path d="M194 196 Q200 190 206 196" fill="none"/><path d="M130 192 L106 186 M270 192 L294 186" fill="none"/>
+          </g>
+          <!-- nose, stache, mouth -->
+          <path d="M194 214 Q200 252 188 258 Q200 266 214 258" stroke="#a8693f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 272 Q176 258 200 268 Q224 258 250 272 Q226 280 200 274 Q174 280 150 272 Z" fill="#17161a"/>
+          <path id="mouth" d="M170 292 Q200 316 230 292" stroke="#7a3b25" stroke-width="6" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="stk s1 script"><b>1100+</b>hours logged</div>
+      <div class="stk s2 script"><b>9</b>projects live</div>
+      <div class="bubble" id="bubble">Hey! Follow my eyes 👀</div>
+      <div class="tip">move your mouse · click me</div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Websites ✦</span><span>Shopify stores ✦</span><span>Automations ✦</span><span>WhatsApp bots ✦</span><span>AI features ✦</span><span>Next.js ✦</span><span>Node.js ✦</span><span>Python ✦</span><span>Websites ✦</span><span>Shopify stores ✦</span><span>Automations ✦</span><span>WhatsApp bots ✦</span><span>AI features ✦</span><span>Next.js ✦</span><span>Node.js ✦</span><span>Python ✦</span></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="reveal">Things I've <span class="script">shipped</span></h2>
+    <p class="sub reveal">Real clients across healthcare, industrial, retail, packaging and education.</p>
+    <div class="grid">
+      <a class="card reveal" href="https://www.vaelocreative.com/" target="_blank" rel="noopener"><div class="im"><img src="shots/vaelo.jpg" alt="Vaelo Creative" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Vaelo Creative</span><h3>The studio's new site</h3><p>Scroll-driven motion with no animation library, a pinned work rail, and Python generators that build every case study and blog page.</p><div class="tg"><span>HTML/CSS/JS</span><span>Python</span></div></div></a>
+      <a class="card reveal" href="https://deontapes.com/" target="_blank" rel="noopener"><div class="im"><img src="shots/deon-tapes.jpg" alt="Deon Tapes" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Deon Tapes</span><h3>Industrial rebuild</h3><p>Full rebuild for an adhesive tape manufacturer: 26 pages with one brand system carried end to end.</p><div class="tg"><span>HTML/JS</span><span>Node.js</span></div></div></a>
+      <a class="card reveal" href="https://www.simplicare.us/en-in/pages/home-in" target="_blank" rel="noopener"><div class="im"><img src="shots/simplicare.jpg" alt="SimpliCare" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">SimpliCare</span><h3>Health-tech, two markets</h3><p>A Shopify store selling medical devices across the US and India, with dual checkout.</p><div class="tg"><span>Shopify Liquid</span></div></div></a>
+      <a class="card reveal" href="https://pharmatiya.vercel.app" target="_blank" rel="noopener"><div class="im"><img src="shots/pharmatiya.jpg" alt="Pharmatiya Health" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Pharmatiya Health</span><h3>Health-economics site with an AI drafting tool</h3><p>A searchable, verifiable evidence archive, plus a server-side API and a trained AI model that drafts study synopses.</p><div class="tg"><span>Next.js</span><span>TypeScript</span><span>API</span><span>AI model</span></div></div></a>
+      <a class="card reveal" href="https://www.zerolys.com/" target="_blank" rel="noopener"><div class="im"><img src="shots/zerolys.jpg" alt="Zerolys" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Zerolys</span><h3>Sustainable packaging</h3><p>Design and social media management for a plastic-replacement materials brand. 1.5K+ followers gained.</p><div class="tg"><span>Design</span><span>Social media</span></div></div></a>
+      <a class="card reveal" href="https://luxesurfaces.com/" target="_blank" rel="noopener"><div class="im"><img src="shots/luxe-surfaces.jpg" alt="Luxe Surfaces" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Luxe Surfaces</span><h3>Luxury wallcoverings store</h3><p>An e-commerce site for a luxury wallcovering and wood-veneer brand, with a full catalogue and cart.</p><div class="tg"><span>Website</span><span>E-commerce</span></div></div></a>
+      <div class="card gated reveal" id="dearself"><div class="im script" aria-hidden="true">25+</div><div class="cb"><span class="k">Dearself · Age-restricted</span><h3>Branding &amp; Meta ads</h3><p class="gtext">This brand is for adults aged 25 and over. Confirm your age to see the work.</p><button class="gbtn" type="button" data-gate>I'm 25 or older</button><div class="gopen" hidden><a class="glink" data-href="aHR0cHM6Ly93d3cudG9kZWFyc2VsZi5jb20v" target="_blank" rel="noopener">Visit site →</a></div></div></div>
+      <a class="card reveal" href="https://www.tribalzone.in/" target="_blank" rel="noopener"><div class="im"><img src="shots/tribal-zone.jpg" alt="Tribal Zone" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">Tribal Zone</span><h3>40 iterations, one storefront</h3><p>Six collections, client-side filtering and a hover-zoom gallery, with 40 theme versions before cutover.</p><div class="tg"><span>Shopify Liquid</span></div></div></a>
+      <a class="card reveal" href="https://dvoc.in/" target="_blank" rel="noopener"><div class="im"><img src="shots/dvoc.jpg" alt="DVOC Institute" loading="lazy"><span class="live">Live</span></div><div class="cb"><span class="k">DVOC Institute</span><h3>30,000 students trained</h3><p>Course catalogue, quiz flow, support chatbot and NSDC/MKCL partner integrations.</p><div class="tg"><span>HTML/JS</span><span>Python</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="story" style="background:#fff;border-block:3px solid var(--ink)">
+  <div class="wrap">
+    <h2 class="reveal">The <span class="script">story</span> so far</h2>
+    <p class="sub reveal">1100+ hours across three places.</p>
+    <div class="timeline">
+      <div class="tl reveal"><div class="yr script">2024</div><span class="h">310 hrs</span><h3>Data &amp; Operations Intern</h3><div class="o">Somaiya Sports Academy, Mumbai</div><ul><li>Automated Excel reporting templates, cutting weekly time by 50%</li><li>Wrote SOPs, ran events and social media</li></ul></div>
+      <div class="tl reveal"><div class="yr script">2025</div><span class="h">280 hrs</span><h3>Software Development Intern</h3><div class="o">DVOC, Mumbai</div><ul><li>Four client builds: a WhatsApp bot, an agency ops system, Tribal Zone and a retail automation tool</li></ul></div>
+      <div class="tl reveal"><div class="yr script">2026</div><span class="h">480 hrs</span><h3>AI-Enabled Software Engineer</h3><div class="o">Vaelo Creative, Mumbai</div><ul><li>Shipping client work end to end, mostly alone on each build</li><li>Deon Tapes, SimpliCare, Pharmatiya Health and the studio's own site</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact" style="padding-bottom:70px">
+  <div class="wrap">
+    <div class="big reveal">Let's make<br>something <span class="script" style="font-size:1.15em">cool.</span></div>
+    <div class="cl reveal">
+      <a class="b" href="mailto:smeet.kataria@somaiya.edu">Email me →</a>
+      <a class="b" href="tel:+919321864870">+91 93218 64870</a>
+      <a class="b" href="https://www.linkedin.com/in/smeet-kataria-89210b405" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="b" href="https://github.com/smeetkataria7-cmyk" target="_blank" rel="noopener">GitHub</a>
+      <a class="b" href="../resume.pdf">Résumé</a>
+    </div>
+  </div>
+</section>
+<footer>© <span id="yy"></span> Smeet Kataria · Thane, Mumbai, India</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#yy').textContent=new Date().getFullYear();
+
+/* eyes follow the cursor, head tilts toward it */
+var svg=$('#me'),head=$('#head'),pus=[].slice.call(document.querySelectorAll('.pu')),pu2=[].slice.call(document.querySelectorAll('.pu2'));
+function look(x,y){
+  var r=svg.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.42;
+  var dx=(x-cx)/innerWidth,dy=(y-cy)/innerHeight;
+  var px=Math.max(-1,Math.min(1,dx*2.4))*7,py=Math.max(-1,Math.min(1,dy*2.4))*5;
+  pus.forEach(function(p){p.style.transform='translate('+px+'px,'+py+'px)'});
+  pu2.forEach(function(p){p.style.transform='translate('+px+'px,'+py+'px)'});
+  head.style.transform='translate('+(dx*14)+'px,'+(dy*8)+'px) rotate('+(dx*5)+'deg)';
+  head.style.transformOrigin='200px 330px';
+}
+if(!reduce){
+  addEventListener('pointermove',function(e){look(e.clientX,e.clientY)});
+  addEventListener('touchmove',function(e){var t=e.touches[0];look(t.clientX,t.clientY)},{passive:true});
+}
+
+/* blinking */
+var lids=[$('#lidL'),$('#lidR')];
+function blink(){lids.forEach(function(l){l.style.transition='transform .09s';l.style.transform='scaleY(1)'});setTimeout(function(){lids.forEach(function(l){l.style.transform='scaleY(0)'})},130);setTimeout(blink,2200+Math.random()*3200)}
+if(!reduce)setTimeout(blink,1800);
+
+/* click for a message, mouth goes wide */
+var lines=['Hey! Follow my eyes 👀','I turn ideas into live websites.','1100+ hours of client work, and counting.','Shopify, Node, Next.js, Python…','Want a site? Scroll down and say hi 👇','Ask me about the WhatsApp bot!'];
+var li=0,b=$('#bubble'),mouth=$('#mouth');
+$('#stage').addEventListener('click',function(){
+  li=(li+1)%lines.length;
+  var n=b.cloneNode(true);n.textContent=lines[li];b.replaceWith(n);b=n;
+  mouth.setAttribute('d','M168 290 Q200 330 232 290');
+  setTimeout(function(){mouth.setAttribute('d','M170 292 Q200 316 230 292')},900);
+});
+
+/* reveal */
+var rio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';rio.observe(el)});
+
+/* Dearself age gate (client-side self-declaration only) */
+var gb=$('[data-gate]');
+if(gb)gb.addEventListener('click',function(){
+  var box=$('#dearself'),a=box.querySelector('.glink');
+  a.href=atob(a.getAttribute('data-href'));
+  box.querySelector('.gopen').hidden=false;gb.hidden=true;box.querySelector('.gtext').hidden=true;
+});
+})();
+</script>
+</body>
+</html>
