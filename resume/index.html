@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smeet Kataria - Resume</title>
+<meta name="description" content="Smeet Kataria's resume, always current: built live from his internships in Lumen.">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;color:#555;background:#e9eef0}</style>
+</head><body>
+<p id="msg">Loading the latest resume…</p>
+<script>
+/* The resume is built in Lumen from Smeet's internships (hours come from each LOR) and published as a
+   public copy. This page shows that copy, so it is always the latest. If it can't load, it opens the saved PDF. */
+(function () {
+  var DOC = "https://firestore.googleapis.com/v1/projects/bell-app-a4ce8/databases/(default)/documents/public/smeet?key=AIzaSyCnz-_ixSo89qUZcFuxhNRnAl5OFMMcBvk";
+  var fallback = function () { location.replace("../resume.pdf"); };
+  var timer = setTimeout(fallback, 8000);
+  fetch(DOC, { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (doc) {
+      var html = doc.fields && doc.fields.resumeHtml && doc.fields.resumeHtml.stringValue;
+      if (!html) return fallback();
+      clearTimeout(timer);
+      var bar = '<div class="lumen-bar"><button onclick="print()">Save PDF</button><a href="../resume.pdf">Saved PDF</a><a href="../1/">Portfolio</a></div>' +
+        '<style>.lumen-bar{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;font:600 13px system-ui,sans-serif;z-index:9}' +
+        '.lumen-bar>*{background:#0d4552;color:#fff;border:0;border-radius:999px;padding:9px 14px;text-decoration:none;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}' +
+        '@media print{.lumen-bar{display:none}}</style>';
+      html = html.replace("</body>", bar + "</body>");
+      document.open(); document.write(html); document.close();
+    })
+    .catch(function () { clearTimeout(timer); fallback(); });
+})();
+</script>
+</body></html>

@@ -202,7 +202,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <a href="../resume.pdf" target="_blank" class="rs">Résumé</a>
+      <a href="../resume/" target="_blank" class="rs">Résumé</a>
     </div>
     <div class="burger" id="burger"><span></span><span></span><span></span></div>
   </div>
@@ -222,9 +222,9 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
       <a href="#contact" class="btn btn-line">Get in touch</a>
     </div>
     <div class="hero-figs reveal">
-      <div class="fig"><b>1100+</b><span>Hours logged</span></div>
+      <div class="fig"><b data-live="hours">1100+</b><span>Hours logged</span></div>
       <div class="fig"><b>7</b><span>Shipped live</span></div>
-      <div class="fig"><b>3</b><span>Companies</span></div>
+      <div class="fig"><b data-live="companies">3</b><span>Companies</span></div>
       <div class="fig"><b>88.1</b><span>%ile JEE Mains</span></div>
     </div>
   </div>
@@ -404,10 +404,10 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
   <div class="wrap">
     <div class="sec-top reveal">
       <div class="sec-eb">Where I've worked</div>
-      <h2 class="sec-h">1100+ hours, three companies.</h2>
+      <h2 class="sec-h" data-live="headline">1100+ hours, three companies.</h2>
     </div>
-    <div class="roles">
-      <div class="role reveal">
+    <div class="roles" data-live="roles">
+      <div class="role reveal" data-company="vaelo creative">
         <div class="role-when">2026<b>480 hrs</b></div>
         <div>
           <h4>AI-Enabled Software Engineer</h4>
@@ -418,7 +418,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
           </ul>
         </div>
       </div>
-      <div class="role reveal">
+      <div class="role reveal" data-company="dvoc">
         <div class="role-when">Jun–Jul 2025<b>280 hrs</b></div>
         <div>
           <h4>Software Development Intern</h4>
@@ -426,7 +426,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
           <ul><li>Four client builds — WhatsApp bot, agency ops system, Tribal Zone, retail automation</li></ul>
         </div>
       </div>
-      <div class="role reveal">
+      <div class="role reveal" data-company="somaiya sports academy">
         <div class="role-when">2024<b>310 hrs</b></div>
         <div>
           <h4>Data &amp; Operations Intern</h4>
@@ -434,7 +434,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;
           <ul><li>Automated reporting templates — <b>weekly time cut 50%</b></li></ul>
         </div>
       </div>
-      <div class="role reveal">
+      <div class="role reveal" data-static>
         <div class="role-when">2024–2028<b>3rd year</b></div>
         <div>
           <h4>B.Tech, AI &amp; Data Science</h4>
@@ -862,5 +862,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   });
 })();
 </script>
+<script src="../assets/lumen-live.js" defer></script>
 </body>
 </html>
