@@ -41,7 +41,9 @@
     d.roles.forEach(function (r, i) { if (r.points && r.points.length) { var c = free(r); if (c) { c.setAttribute("data-used", ""); cards[i] = c; } } });
     d.roles.forEach(function (r, i) { if (!cards[i]) { var c = free(r) || create(r); c.setAttribute("data-used", ""); cards[i] = c; } });
     cards.forEach(function (c, i) {
-      var b = c.querySelector(".role-when b"); if (b) b.textContent = d.roles[i].hours ? d.roles[i].hours + " hrs" : "";
+      var w = c.querySelector(".role-when"), b = w && w.querySelector("b");
+      if (w && b) { w.firstChild.nodeType === 3 ? (w.firstChild.textContent = when(d.roles[i])) : w.insertBefore(document.createTextNode(when(d.roles[i])), b); } // dates from Lumen
+      if (b) b.textContent = d.roles[i].hours ? d.roles[i].hours + " hrs" : "";
       box.insertBefore(c, anchor); // Lumen's order (newest first); education stays last
     });
   }
