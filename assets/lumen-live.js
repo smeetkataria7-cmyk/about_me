@@ -4,7 +4,7 @@
      [data-live="hours"]      total hours, e.g. "1100+"
      [data-live="companies"]  number of companies
      [data-live="headline"]   "1100+ hours, three companies."
-     [data-live="roles"]      role cards: hours on existing cards (matched by data-company), new cards for new companies
+     [data-live="roles"]      role cards: hours on existing cards (matched by data-company), new cards for new stints and companies
    If the copy can't be loaded, the page keeps its written content. */
 (function () {
   var DOC = "https://firestore.googleapis.com/v1/projects/bell-app-a4ce8/databases/(default)/documents/public/smeet?key=AIzaSyCnz-_ixSo89qUZcFuxhNRnAl5OFMMcBvk";
@@ -28,16 +28,21 @@
     document.querySelectorAll('[data-live="headline"]').forEach(function (el) { el.textContent = hours + " hours, " + (WORDS[n] || n) + (n === 1 ? " company." : " companies."); });
     var box = document.querySelector('[data-live="roles"]'); if (!box) return;
     var anchor = box.querySelector("[data-static]");
-    d.roles.forEach(function (r) {
-      var card = box.querySelector('[data-company="' + key(r.company).replace(/"/g, "") + '"]');
-      if (card) {
-        var b = card.querySelector(".role-when b"); if (b) b.textContent = r.hours ? r.hours + " hrs" : "";
-      } else {
-        card = document.createElement("div"); card.className = "role reveal in"; card.setAttribute("data-company", key(r.company));
-        card.innerHTML = '<div class="role-when">' + esc(when(r)) + "<b>" + (r.hours ? r.hours + " hrs" : "") + "</b></div><div><h4>" + esc(r.role) + '</h4><div class="org">' + esc(r.company) + (r.location ? " \u00b7 " + esc(r.location) : "") + "</div>" +
-          (r.points && r.points.length ? "<ul>" + r.points.map(function (p) { return "<li>" + rich(p) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
-      }
-      box.insertBefore(card, anchor); // keeps Lumen's order (newest first), education stays last
+    // A company can have several stints (e.g. Vaelo's July internship and December extension): each stint gets its own card.
+    // Stints with written points claim the page's existing cards first, so the hand-written card stays with the main stint.
+    function free(r) { return box.querySelector('[data-company="' + key(r.company).replace(/"/g, "") + '"]:not([data-used])'); }
+    function create(r) {
+      var c = document.createElement("div"); c.className = "role reveal in"; c.setAttribute("data-company", key(r.company)); c.setAttribute("data-new", "");
+      c.innerHTML = '<div class="role-when">' + esc(when(r)) + "<b></b></div><div><h4>" + esc(r.role) + '</h4><div class="org">' + esc(r.company) + (r.location ? " \u00b7 " + esc(r.location) : "") + "</div>" +
+        (r.points && r.points.length ? "<ul>" + r.points.map(function (p) { return "<li>" + rich(p) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+      return c;
+    }
+    var cards = d.roles.map(function () { return null; });
+    d.roles.forEach(function (r, i) { if (r.points && r.points.length) { var c = free(r); if (c) { c.setAttribute("data-used", ""); cards[i] = c; } } });
+    d.roles.forEach(function (r, i) { if (!cards[i]) { var c = free(r) || create(r); c.setAttribute("data-used", ""); cards[i] = c; } });
+    cards.forEach(function (c, i) {
+      var b = c.querySelector(".role-when b"); if (b) b.textContent = d.roles[i].hours ? d.roles[i].hours + " hrs" : "";
+      box.insertBefore(c, anchor); // Lumen's order (newest first); education stays last
     });
   }
   fetch(mock ? decodeURIComponent(mock) : DOC, { cache: "no-store" })
